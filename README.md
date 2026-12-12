@@ -45,8 +45,6 @@ keeping the Kaggle folder layout:
 
 ## Notebooks
 
-Run them in Google Colab, in this order:
-
 | Notebook | What it does |
 |---|---|
 | `01_cleaning.ipynb` | Loads the 11 tables, cleans them, joins them and saves `clean/postings_clean.parquet` |
@@ -57,13 +55,34 @@ Run them in Google Colab, in this order:
 
 Results are saved in `MyDrive/LinkedIn_DDAM/clean/` and `MyDrive/LinkedIn_DDAM/results/`.
 
+## How to run
+
+**In Google Colab (recommended)**
+1. Download the dataset from Kaggle (link above).
+2. In Google Drive, create the folder `MyDrive/LinkedIn_DDAM/` and put the Kaggle files there, keeping the layout shown above.
+3. Open the notebooks in Colab and run them in order: `01` → `02` → `03` → `04` → `05`.
+   Notebook `01` must run first, because it creates the clean data used by the others.
+   Each notebook installs `pyspark==4.0.4` and mounts Google Drive in its first cells.
+
+**On a local machine**
+1. Install Python and Java, then `pip install pyspark==4.0.4 pandas matplotlib scikit-learn`.
+2. In each notebook, remove the `drive.mount(...)` cell and set `DATA_DIR` to the folder that contains the Kaggle files.
+3. Run the notebooks in the same order.
+
+Random forest and KMeans results can change slightly from one machine to another.
+
 ## Technologies
 
-Python · PySpark 4.0.4 · Spark MLlib · Spark SQL · pandas · Matplotlib · scikit-learn (ARI, NMI only) · Google Colab
+Python · PySpark 4.0.4 · Spark MLlib · Spark DataFrames · pandas · Matplotlib · scikit-learn (ARI, NMI only) · Google Colab
 
 ## Results
 
-*to be added*
+- **A1:** only 29.1% of ads show a salary. About half of the ads do in California, Washington, New York and Colorado, against about 10% in Louisiana and West Virginia.
+- **A2:** 12.3% of ads are labelled remote, mostly in E-Learning and Computer and Network Security. Remote ads advertise a higher median yearly salary ($120,000 vs $100,000), and the gap holds within every experience level with enough data.
+- **A3:** small companies post many more contract jobs, while large companies post more entry-level and part-time jobs.
+- **M1:** the best model is a random forest with title words and skills (F1 = 0.55), against 0 for a baseline that always predicts no salary and 0.45 for one that always predicts a salary. The state is the most important feature.
+- **M2:** KMeans with 8 clusters (silhouette 0.30) groups ads into job functions, like nursing, sales or accounting, rather than industries (ARI 0.07 with industry groups).
+- **Spark:** Parquet was about 13× faster to read than CSV, and 16 shuffle partitions were about 4× faster than the default 200.
 
 ## Report & Presentation
 
