@@ -84,6 +84,6 @@ Python · PySpark 4.0.4 · Spark MLlib · Spark DataFrames · pandas · Matplotl
 - **M2:** KMeans with 8 clusters (silhouette 0.30) groups ads into job functions, like nursing, sales or accounting, rather than industries (ARI 0.07 with industry groups).
 - **Spark:** Parquet was about 13× faster to read than CSV, and 16 shuffle partitions were about 4× faster than the default 200.
 
-## Report & Presentation
+## Report 
 
 - Report: `DDAM.pdf`
