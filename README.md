@@ -87,4 +87,3 @@ Python · PySpark 4.0.4 · Spark MLlib · Spark DataFrames · pandas · Matplotl
 ## Report & Presentation
 
 - Report: `DDAM.pdf`
-- Slides: `LinkedIn_Job_Postings.pdf`
